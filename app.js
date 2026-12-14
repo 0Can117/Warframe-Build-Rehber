@@ -85,7 +85,12 @@ async function init(){
     if(!bry)DATA.items.Warframe.push({uniqueName:'brysko',name:'Brysko',type:'Warframe',abilities:[]});
     for(const k in DATA.items){DATA.items[k]=DATA.items[k].filter(i=>i.uniqueName&&i.name).sort((a,b)=>a.name.localeCompare(b.name));DATA.items[k].forEach(i=>IT.set(i.uniqueName,i))}
     if(bry)IT.set('brysko',bry);
-    [['bryskocore','Corecracker'],['laika','Laika']].forEach(([u,name])=>IT.set(u,{uniqueName:u,name}));
+    DATA.items.Warframe.forEach(w=>{if(!w.auraPolarity&&POLS.includes(w.aura)&&w.aura)w.auraPolarity=w.aura});
+    const real=n=>[...IT.values()].find(i=>i.name===n&&!/^(bryskocore|laika|laikaclaws|brysko)$/.test(i.uniqueName));
+    [['bryskocore','Corecracker',null],['laika','Laika',['penjaga','penjaga','penjaga','omni']],['laikaclaws','Stena-Zix',['omni','vazarin']]].forEach(([u,name,pl])=>{
+      const r=real(name)||{}; IT.set(u,{...r,uniqueName:u,name,polarities:r.polarities?.length?r.polarities:pl||undefined});
+    });
+    {const br=IT.get('brysko');if(br){br.polarities=(br.polarities||[]).map(p=>p==='aura'?'omni':p);if(!br.polarities.length)br.polarities=['omni','vazarin'];br.auraPolarity=br.auraPolarity||br.aura||'vazarin'}}
     DATA.mods.forEach(m=>M.set(m.uniqueName,m)); DATA.arcanes.forEach(a=>A.set(a.uniqueName,a));
     misc.filter(i=>i.type==='Exalted Weapon'&&i.uniqueName&&i.name).forEach(i=>IT.set(i.uniqueName,i));
     ['venari','venariclaws','sevashadow','sevashadowp'].forEach(u=>IT.set(u,{uniqueName:u,name:u.charAt(0).toUpperCase()+u.slice(1).replace('p',' Prime')}));
@@ -229,14 +234,14 @@ function renderRiv(){const mel=/Melee|Zaw/.test(S.cat),B=RS.common.concat(mel?RS
 function openByName(n){closeGuide();const b=saved.find(x=>(x.name||'').trim().toLowerCase()===n.trim().toLowerCase());if(!b){msg('Build bulunamadı: '+n);return}const warn=S.tgt?'Alt formdaki değişiklikler kaybolacak. ':'';if(ADMIN&&!confirm(warn+'Devam?'))return;if(S.id&&S.id!==b.id)navStack.push(S.id);loadBuild(b);openView();renderAll();scrollTo({top:0,behavior:'smooth'})}
 
 const PF=['cat','item','slots','pols','aura','au2','a2pol','ex','st','apol','expol','stpol','arcs','elem','bonus','reactor','cn','forceSlots'];
-function guessCat(u){if(u.startsWith('claw:'))return'Companion Weapon';if(u==='sevashadowp'||u==='sevashadow'||u==='sirius'||u==='orion'||u==='siriusorion')return'Warframe';if(u==='venari'||u==='laika')return'Companion';if(u==='bryskocore')return'Secondary';if(u==='venariclaws')return'Companion Weapon';if(DATA.items.Archgun.some(i=>i.uniqueName===u))return'Archgun';const n=IT.get(u)?.name||'';return/Bow|Balefire|Neutralizer|Arquebex/.test(n)?'Primary':/Regulators|Pixia|Glory|Noctua/.test(n)?'Secondary':'Melee'}
+function guessCat(u){if(u.startsWith('claw:'))return'Companion Weapon';if(u==='sevashadowp'||u==='sevashadow'||u==='sirius'||u==='orion'||u==='siriusorion')return'Warframe';if(u==='venari'||u==='laika')return'Companion';if(u==='bryskocore')return'Secondary';if(u==='venariclaws'||u==='laikaclaws')return'Companion Weapon';if(DATA.items.Archgun.some(i=>i.uniqueName===u))return'Archgun';const n=IT.get(u)?.name||'';return/Bow|Balefire|Neutralizer|Arquebex/.test(n)?'Primary':/Regulators|Pixia|Glory|Noctua/.test(n)?'Secondary':'Melee'}
 const exList=()=>{
   const pc=S.tgt?S.par.cat:S.cat,pi=S.tgt?S.par.item:S.item,it=IT.get(pi),nm=it?.name||'';
   if(pi==='siriusorion') return ['sirius','orion'];
   if(!['Warframe','Companion','Necramech'].includes(pc))return[];
   const ex=Array.isArray(it?.exalted)?it.exalted.filter(u=>IT.get(u)&&!/^Mausolon$/i.test(IT.get(u)?.name||'')):[];
   if(pc==='Warframe'&&/^Sevagoth/.test(nm))return[/Prime/.test(nm)?'sevashadowp':'sevashadow',...ex];
-  if(pc==='Warframe'&&/^Brysko/.test(nm))return['bryskocore','laika'];
+  if(pc==='Warframe'&&/^Brysko/.test(nm))return['bryskocore','laika','laikaclaws'];
   if(pc==='Warframe'&&/^Khora/.test(nm))return[...ex,'venari','venariclaws'];
   if(pc==='Companion'&&IT.get('claw:'+pi))return['claw:'+pi];
   return ex;
@@ -256,7 +261,7 @@ function enterTgt(u){
   S.tgt=u; S.item=u; S.cat=e.cat; tgtLoad(e.ci||0);
 }
 function leaveTgt(){if(!S.tgt)return;tgtSave();Object.assign(S,S.par);S.par=null;S.tgt=null}
-function renderTgt(){const l=exList(),box=$('#tgtrow'),cur=S.tgt?S.par.item:S.item;$('#builder').classList.toggle('intgt',!!S.tgt);if(!l.length){box.innerHTML='';return}box.innerHTML='<h2 style="margin-top:.8rem">Diğer</h2><div class="row">'+(cur==='siriusorion'?'':`<button data-tgt="" class="${S.tgt?'':'on'}" lang="en">${esc(IT.get(cur)?.name||'')}</button>`)+l.map(u=>`<button data-tgt="${esc(u)}" class="${S.tgt===u?'on':''}" lang="en">${esc(IT.get(u).name)}</button>`).join('')+(S.tgt&&!RO&&!/^(venari|laika|bryskocore|sevashadow|claw:|sirius|orion)/.test(S.tgt)?`<select id="excat">${['Melee','Primary','Secondary','Archgun'].map(c=>`<option ${c===S.cat?'selected':''}>${c}</option>`).join('')}</select>`:'')+'</div>'}
+function renderTgt(){const l=exList(),box=$('#tgtrow'),cur=S.tgt?S.par.item:S.item;$('#builder').classList.toggle('intgt',!!S.tgt);if(!l.length){box.innerHTML='';return}box.innerHTML='<h2 style="margin-top:.8rem">Diğer</h2><div class="row">'+(cur==='siriusorion'?'':`<button data-tgt="" class="${S.tgt?'':'on'}" lang="en">${esc(IT.get(cur)?.name||'')}</button>`)+l.map(u=>`<button data-tgt="${esc(u)}" class="${S.tgt===u?'on':''}" lang="en">${esc(IT.get(u).name)}</button>`).join('')+(S.tgt&&!RO&&!/^(venari|laika|laikaclaws|bryskocore|sevashadow|claw:|sirius|orion)/.test(S.tgt)?`<select id="excat">${['Melee','Primary','Secondary','Archgun'].map(c=>`<option ${c===S.cat?'selected':''}>${c}</option>`).join('')}</select>`:'')+'</div>'}
 function renderEvo(){$('#evbox').hidden=S.cat==='Warframe'||!!S.tgt||(RO&&!S.evo.some(Boolean));$('#evs').innerHTML=S.evo.map((t,i)=>`<label class="evl">Evo ${i+1}<textarea data-evo="${i}" rows="2" placeholder="Evo ${i+1} açıklaması">${esc(t)}</textarea></label>`).join('');if(RO)document.querySelectorAll('#evs textarea').forEach(n=>n.readOnly=true)}
 function renderParts(){const box=$('#partbox'),spec=S.cat==='Zaw'?[['Strike',ZP.Strike],['Grip',ZP.Grip],['Link',ZP.Link]]:S.cat==='Kitgun'?[['Chamber',KP.Chamber],['Grip',KP.Grip[S.item==='kg-s'?'Secondary':'Primary']],['Loader',KP.Loader]]:null;if(!spec||S.tgt){box.innerHTML='';return}box.innerHTML=`<div class="row">${spec.map(([k,l])=>`<label>${k} <select data-part="${k}"><option value="">—</option>${l.map(n=>`<option ${S.parts[k]===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}</div><div class="notev">${spec.map(([k,l])=>l.includes(S.parts[k])?`<b>${esc(S.parts[k])}</b> <span class="muted">(${k})</span>`:'').filter(Boolean).join(' · ')}</div>`}
 
