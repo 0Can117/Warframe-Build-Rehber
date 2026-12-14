@@ -81,7 +81,11 @@ async function init(){
     wfList.push({...soFix(soSirius,'vazarin'), uniqueName:'siriusorion', name:'Sirius & Orion', type:'Warframe', abilities:[]});
     const necList=wf.filter(i=>i.type==='Necramech'&&/^(Bonewidow|Voidrig|Culverin)( Prime)?$/.test(i.name));
     DATA.items={Warframe:wfList,Primary:pri,Secondary:sec,Melee:mel.filter(i=>i.type==='Melee'),Archgun:ag,Archmelee:am,Zaw:[{uniqueName:'zaw',name:'Zaw (modüler)'}],Kitgun:[{uniqueName:'kg-p',name:'Kitgun (birincil)'},{uniqueName:'kg-s',name:'Kitgun (ikincil)'}],Companion:sen.concat(pets.filter(i=>i.type==='Pets')),'Companion Weapon':sw,Necramech:necList,'K-Drive':[{uniqueName:'kdrive',name:'K-Drive'}],Railjack:[{uniqueName:'plexus',name:'Plexus'}],Custom:[{uniqueName:'custom',name:'Custom (kendin tanımla)'}]};
+    const bry=DATA.items.Warframe.find(i=>i.name==='Brysko');
+    if(!bry)DATA.items.Warframe.push({uniqueName:'brysko',name:'Brysko',type:'Warframe',abilities:[]});
     for(const k in DATA.items){DATA.items[k]=DATA.items[k].filter(i=>i.uniqueName&&i.name).sort((a,b)=>a.name.localeCompare(b.name));DATA.items[k].forEach(i=>IT.set(i.uniqueName,i))}
+    if(bry)IT.set('brysko',bry);
+    [['bryskocore','Corecracker'],['laika','Laika']].forEach(([u,name])=>IT.set(u,{uniqueName:u,name}));
     DATA.mods.forEach(m=>M.set(m.uniqueName,m)); DATA.arcanes.forEach(a=>A.set(a.uniqueName,a));
     misc.filter(i=>i.type==='Exalted Weapon'&&i.uniqueName&&i.name).forEach(i=>IT.set(i.uniqueName,i));
     ['venari','venariclaws','sevashadow','sevashadowp'].forEach(u=>IT.set(u,{uniqueName:u,name:u.charAt(0).toUpperCase()+u.slice(1).replace('p',' Prime')}));
@@ -172,18 +176,25 @@ function getModElements(m){
   return els
 }
 const getModPrimaryEls=m=>getModElements(m).filter(e=>['Heat','Cold','Electricity','Toxin'].includes(e)), getModSecondaryEls=m=>getModElements(m).filter(e=>['Blast','Radiation','Magnetic','Viral','Corrosive','Gas'].includes(e));
-function getInnateEls(){if(S.cat==='Companion'||S.cat==='Companion Weapon')return[];const it=IT.get(S.item);if(!it)return[];const dmg=it.damage||{};const els=[];['heat','cold','electricity','toxin','blast','radiation','magnetic','viral','corrosive','gas'].forEach(k=>{if(dmg[k]&&dmg[k]>0)els.push(k.charAt(0).toUpperCase()+k.slice(1))});return els}
+function getInnateEls(){if(S.cat==='Companion'||S.cat==='Companion Weapon')return[];const it=IT.get(S.item);if(!it)return[];const dmg=it.damage||{};const els=[];['heat','cold','electricity','toxin','blast','radiation','magnetic','viral','corrosive','gas','tau'].forEach(k=>{if(dmg[k]&&dmg[k]>0)els.push(k.charAt(0).toUpperCase()+k.slice(1))});return els}
 function getModAbilityBonus(m){const stats=getModLastStats(m);const result={str:0,dur:0,range:0,eff:0};const re=/([+-]?\d+(?:\.\d+)?)%\s+Ability\s+(Strength|Duration|Range|Efficiency)/gi;let match;while((match=re.exec(stats))){const val=+match[1],type=match[2].toLowerCase();if(type==='strength')result.str+=val;else if(type==='duration')result.dur+=val;else if(type==='range')result.range+=val;else if(type==='efficiency')result.eff+=val}return result}
 function shardParse(v){if(!v)return null;const parts=String(v).split('|');if(parts.length<2)return null;return{color:parts[0],idx:+parts[1],tau:parts[2]!=='n'}}
 
+function tauCombine(els,stats){
+  const has=t=>new RegExp('\\+\\d+(\\.\\d+)?%\\s*(<[^>]+>\\s*)?'+t+'(?! (Status|Chance))','i');
+  if(!stats.some(x=>has('Tau').test(x)))return els;
+  const C={Impact:'Bind',Puncture:'Marrow',Slash:'Rend'};
+  for(const x of stats)for(const t in C)if(has(t).test(x))return[...els,C[t]];
+  return[...els,'Tau'];
+}
 function renderStats(){
   const box=$('#stats-panel'); if(!box)return;
-  const ELC={Heat:'#ff6b3d',Cold:'#6bc9ff',Electricity:'#c06bff',Toxin:'#6bff7a',Blast:'#ff9e3d',Radiation:'#ffea6b',Magnetic:'#8a8aff',Viral:'#6bffc9',Corrosive:'#b8ff6b',Gas:'#a8ff6b'};
+  const ELC={Heat:'#ff6b3d',Cold:'#6bc9ff',Electricity:'#c06bff',Toxin:'#6bff7a',Blast:'#ff9e3d',Radiation:'#ffea6b',Magnetic:'#8a8aff',Viral:'#6bffc9',Corrosive:'#b8ff6b',Gas:'#a8ff6b',Tau:'#ff8ad8',Bind:'#d9a066',Marrow:'#e6e0c8',Rend:'#ff5c7a'};
   const combo={'Heat|Cold':'Blast','Cold|Heat':'Blast','Heat|Electricity':'Radiation','Electricity|Heat':'Radiation','Heat|Toxin':'Gas','Toxin|Heat':'Gas','Cold|Electricity':'Magnetic','Electricity|Cold':'Magnetic','Cold|Toxin':'Viral','Toxin|Cold':'Viral','Electricity|Toxin':'Corrosive','Toxin|Electricity':'Corrosive'};
   let primaryModEls=[], secondaryModEls=[], convEl=null;
   if(isClaws()){for(const k of [0,1,2,3,4,5,6,7]){const s=getS(k),m=s&&M.get(s.u);if(m&&CONV_MODS[m.name]){convEl=CONV_MODS[m.name];break}}}
   for(const k of [0,1,2,3,4,5,6,7]){const s=getS(k),m=s&&M.get(s.u);if(!m)continue;getModPrimaryEls(m).forEach(e=>primaryModEls.push(e));getModSecondaryEls(m).forEach(e=>secondaryModEls.push(e))}
-  const innateEls=getInnateEls(), innateSecondary=innateEls.filter(e=>['Blast','Radiation','Magnetic','Viral','Corrosive','Gas'].includes(e)), innatePrimary=innateEls.filter(e=>['Heat','Cold','Electricity','Toxin'].includes(e));
+  const innateEls=getInnateEls(), innateSecondary=innateEls.filter(e=>['Tau','Blast','Radiation','Magnetic','Viral','Corrosive','Gas'].includes(e)), innatePrimary=innateEls.filter(e=>['Heat','Cold','Electricity','Toxin'].includes(e));
   const valEl=(special()&&S.elem)?[S.elem]:[], allPrimary=[...primaryModEls,...innatePrimary,...valEl];
   let finalEls=[];
   if(convEl){finalEls=[convEl,...innateSecondary,...secondaryModEls]}
@@ -192,6 +203,7 @@ function renderStats(){
     for(let i=0;i<allPrimary.length;i++){if(used.has(i))continue;let did=false;for(let j=i+1;j<allPrimary.length;j++){if(used.has(j))continue;const key=allPrimary[i]+'|'+allPrimary[j];if(combo[key]){comboPairs.push(combo[key]);used.add(i);used.add(j);did=true;break}}if(!did&&!used.has(i))comboPairs.push(allPrimary[i])}
     finalEls=[...innateSecondary,...secondaryModEls,...comboPairs]; if(!finalEls.length&&allPrimary.length)finalEls=allPrimary;
   }
+  finalEls=tauCombine(finalEls,[0,1,2,3,4,5,6,7].map(k=>{const s=getS(k),m=s&&M.get(s.u);return m?getModLastStats(m):''}));
   const combined=[...new Set(finalEls)].map(name=>({name}));
   const wf={str:100,dur:100,range:100,eff:100};
   for(const k of [0,1,2,3,4,5,6,7]){const s=getS(k),m=s&&M.get(s.u);if(!m)continue;const b=getModAbilityBonus(m);wf.str+=b.str;wf.dur+=b.dur;wf.range+=b.range;wf.eff+=b.eff}
@@ -217,13 +229,14 @@ function renderRiv(){const mel=/Melee|Zaw/.test(S.cat),B=RS.common.concat(mel?RS
 function openByName(n){closeGuide();const b=saved.find(x=>(x.name||'').trim().toLowerCase()===n.trim().toLowerCase());if(!b){msg('Build bulunamadı: '+n);return}const warn=S.tgt?'Alt formdaki değişiklikler kaybolacak. ':'';if(ADMIN&&!confirm(warn+'Devam?'))return;if(S.id&&S.id!==b.id)navStack.push(S.id);loadBuild(b);openView();renderAll();scrollTo({top:0,behavior:'smooth'})}
 
 const PF=['cat','item','slots','pols','aura','au2','a2pol','ex','st','apol','expol','stpol','arcs','elem','bonus','reactor','cn','forceSlots'];
-function guessCat(u){if(u.startsWith('claw:'))return'Companion Weapon';if(u==='sevashadowp'||u==='sevashadow'||u==='sirius'||u==='orion'||u==='siriusorion')return'Warframe';if(u==='venari')return'Companion';if(u==='venariclaws')return'Companion Weapon';if(DATA.items.Archgun.some(i=>i.uniqueName===u))return'Archgun';const n=IT.get(u)?.name||'';return/Bow|Balefire|Neutralizer|Arquebex/.test(n)?'Primary':/Regulators|Pixia|Glory|Noctua/.test(n)?'Secondary':'Melee'}
+function guessCat(u){if(u.startsWith('claw:'))return'Companion Weapon';if(u==='sevashadowp'||u==='sevashadow'||u==='sirius'||u==='orion'||u==='siriusorion')return'Warframe';if(u==='venari'||u==='laika')return'Companion';if(u==='bryskocore')return'Secondary';if(u==='venariclaws')return'Companion Weapon';if(DATA.items.Archgun.some(i=>i.uniqueName===u))return'Archgun';const n=IT.get(u)?.name||'';return/Bow|Balefire|Neutralizer|Arquebex/.test(n)?'Primary':/Regulators|Pixia|Glory|Noctua/.test(n)?'Secondary':'Melee'}
 const exList=()=>{
   const pc=S.tgt?S.par.cat:S.cat,pi=S.tgt?S.par.item:S.item,it=IT.get(pi),nm=it?.name||'';
   if(pi==='siriusorion') return ['sirius','orion'];
   if(!['Warframe','Companion','Necramech'].includes(pc))return[];
   const ex=Array.isArray(it?.exalted)?it.exalted.filter(u=>IT.get(u)&&!/^Mausolon$/i.test(IT.get(u)?.name||'')):[];
   if(pc==='Warframe'&&/^Sevagoth/.test(nm))return[/Prime/.test(nm)?'sevashadowp':'sevashadow',...ex];
+  if(pc==='Warframe'&&/^Brysko/.test(nm))return['bryskocore','laika'];
   if(pc==='Warframe'&&/^Khora/.test(nm))return[...ex,'venari','venariclaws'];
   if(pc==='Companion'&&IT.get('claw:'+pi))return['claw:'+pi];
   return ex;
@@ -243,7 +256,7 @@ function enterTgt(u){
   S.tgt=u; S.item=u; S.cat=e.cat; tgtLoad(e.ci||0);
 }
 function leaveTgt(){if(!S.tgt)return;tgtSave();Object.assign(S,S.par);S.par=null;S.tgt=null}
-function renderTgt(){const l=exList(),box=$('#tgtrow'),cur=S.tgt?S.par.item:S.item;$('#builder').classList.toggle('intgt',!!S.tgt);if(!l.length){box.innerHTML='';return}box.innerHTML='<h2 style="margin-top:.8rem">Diğer</h2><div class="row">'+(cur==='siriusorion'?'':`<button data-tgt="" class="${S.tgt?'':'on'}" lang="en">${esc(IT.get(cur)?.name||'')}</button>`)+l.map(u=>`<button data-tgt="${esc(u)}" class="${S.tgt===u?'on':''}" lang="en">${esc(IT.get(u).name)}</button>`).join('')+(S.tgt&&!RO&&!/^(venari|sevashadow|claw:|sirius|orion)/.test(S.tgt)?`<select id="excat">${['Melee','Primary','Secondary','Archgun'].map(c=>`<option ${c===S.cat?'selected':''}>${c}</option>`).join('')}</select>`:'')+'</div>'}
+function renderTgt(){const l=exList(),box=$('#tgtrow'),cur=S.tgt?S.par.item:S.item;$('#builder').classList.toggle('intgt',!!S.tgt);if(!l.length){box.innerHTML='';return}box.innerHTML='<h2 style="margin-top:.8rem">Diğer</h2><div class="row">'+(cur==='siriusorion'?'':`<button data-tgt="" class="${S.tgt?'':'on'}" lang="en">${esc(IT.get(cur)?.name||'')}</button>`)+l.map(u=>`<button data-tgt="${esc(u)}" class="${S.tgt===u?'on':''}" lang="en">${esc(IT.get(u).name)}</button>`).join('')+(S.tgt&&!RO&&!/^(venari|laika|bryskocore|sevashadow|claw:|sirius|orion)/.test(S.tgt)?`<select id="excat">${['Melee','Primary','Secondary','Archgun'].map(c=>`<option ${c===S.cat?'selected':''}>${c}</option>`).join('')}</select>`:'')+'</div>'}
 function renderEvo(){$('#evbox').hidden=S.cat==='Warframe'||!!S.tgt||(RO&&!S.evo.some(Boolean));$('#evs').innerHTML=S.evo.map((t,i)=>`<label class="evl">Evo ${i+1}<textarea data-evo="${i}" rows="2" placeholder="Evo ${i+1} açıklaması">${esc(t)}</textarea></label>`).join('');if(RO)document.querySelectorAll('#evs textarea').forEach(n=>n.readOnly=true)}
 function renderParts(){const box=$('#partbox'),spec=S.cat==='Zaw'?[['Strike',ZP.Strike],['Grip',ZP.Grip],['Link',ZP.Link]]:S.cat==='Kitgun'?[['Chamber',KP.Chamber],['Grip',KP.Grip[S.item==='kg-s'?'Secondary':'Primary']],['Loader',KP.Loader]]:null;if(!spec||S.tgt){box.innerHTML='';return}box.innerHTML=`<div class="row">${spec.map(([k,l])=>`<label>${k} <select data-part="${k}"><option value="">—</option>${l.map(n=>`<option ${S.parts[k]===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}</div><div class="notev">${spec.map(([k,l])=>l.includes(S.parts[k])?`<b>${esc(S.parts[k])}</b> <span class="muted">(${k})</span>`:'').filter(Boolean).join(' · ')}</div>`}
 
@@ -275,7 +288,7 @@ function autoForma(){
     const b=baseP(k)||'',mods=ds.map((d,c)=>kset[c].has(k)&&!skip(k)?modOf(d,k):null),dr=pol=>mods.map(x=>x?drainOf(x.m,x.r,pol):0);
     let opts=[{pol:b,cost:0,om:0,d:dr(b)}];
     if(mods.some(Boolean)){
-      new Set(mods.filter(Boolean).map(x=>x.m.polarity).filter(p=>p&&p!=='umbra'&&p!=='omni'&&p!==b)).forEach(p=>opts.push({pol:p,cost:1,om:0,d:dr(p)}));
+      new Set(mods.filter(Boolean).map(x=>x.m.polarity).filter(p=>p&&(p!=='umbra'||S.cat==='Secondary')&&p!=='omni'&&p!==b)).forEach(p=>opts.push({pol:p,cost:1,om:0,d:dr(p)}));
       if(b!=='omni')opts.push({pol:'omni',cost:1,om:1,d:dr('omni')});
       // baskın (kötü) seçenekleri ele: aynı/daha az forma ve omni ile her config'te aynı/daha düşük drain veren seçenek varsa
       opts=opts.filter((o,i)=>!opts.some((q,j)=>j!==i&&q.cost<=o.cost&&q.om<=o.om&&q.d.every((v,c)=>v<=o.d[c])&&(q.cost<o.cost||q.om<o.om||q.d.some((v,c)=>v<o.d[c])||j<i)));
