@@ -2700,7 +2700,7 @@
             ],
             "arcs": [
               "/Lotus/Upgrades/CosmeticEnhancers/Zariman/WarframeOnShieldUptimePowerDuration",
-              "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityDurationOnCast"
+              "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PickupOrbDmgBuff"
             ],
             "elem": "",
             "bonus": 25,
@@ -2716,7 +2716,8 @@
               ""
             ],
             "parts": {},
-            "cn": 8
+            "cn": 8,
+            "forceSlots": {}
           }
         }
       ]
