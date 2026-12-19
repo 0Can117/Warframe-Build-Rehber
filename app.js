@@ -16,7 +16,7 @@ const blank=()=>({id:null,name:'',cat:'Warframe',item:null,reactor:true,elem:'',
 let S=blank(), tab='mods', drag=null, sup=false, abPick=null, omniOn=false, bcat='all';
 const msg=t=>$('#msg').textContent=t||'';
 
-const ADMIN_HASH = "6b215dadc6a4e29028391bc75263c3444715e2530b185ef46c35db90ed5706ff";
+const ADMIN_HASH = "f05c18fb416df7ae1e53d13a4ee5d0f0aa691beedd71ca80e5db2d792c622b6a";
 const ADMIN = (() => {
     try {
         const urlParam = new URLSearchParams(location.search).get('admin');
