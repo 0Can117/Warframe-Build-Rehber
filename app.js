@@ -186,7 +186,7 @@ function getModAbilityBonus(m){const stats=getModLastStats(m);const result={str:
 function shardParse(v){if(!v)return null;const parts=String(v).split('|');if(parts.length<2)return null;return{color:parts[0],idx:+parts[1],tau:parts[2]!=='n'}}
 
 function tauCombine(els,stats){
-  const has=t=>new RegExp('\\+\\d+(\\.\\d+)?%\\s*(<[^>]+>\\s*)?'+t+'(?! (Status|Chance))','i');
+  const has=t=>new RegExp('(?:\\+\\d+(\\.\\d+)?%|Convert all base Physical Damage to)\\s*(<[^>]+>\\s*)?'+t+'(?! (Status|Chance))','i');
   if(!stats.some(x=>has('Tau').test(x)))return els;
   const C={Impact:'Bind',Puncture:'Marrow',Slash:'Rend'};
   for(const x of stats)for(const t in C)if(has(t).test(x))return[...els,C[t]];
