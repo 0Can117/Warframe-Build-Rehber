@@ -2047,8 +2047,8 @@
               "d": {
                 "slots": [
                   {
-                    "u": "/Lotus/Upgrades/Mods/Pistol/DualStat/IceEventPistolMod",
-                    "r": 3
+                    "u": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod",
+                    "r": 5
                   },
                   {
                     "u": "/Lotus/Upgrades/Mods/Pistol/WeaponFireIterationsSPMod",
@@ -2075,8 +2075,8 @@
                     "r": 5
                   },
                   {
-                    "u": "/Lotus/Upgrades/Mods/Pistol/DualStat/PoisonEventPistolMod",
-                    "r": 3
+                    "u": "/Lotus/Upgrades/Mods/Pistol/WeaponDamageAmountMod",
+                    "r": 10
                   },
                   null,
                   null,
@@ -2087,6 +2087,7 @@
                 ],
                 "reactor": true,
                 "aura": null,
+                "au2": null,
                 "ex": {
                   "u": "/Lotus/Upgrades/Mods/Pistol/Event/AccuracyWhileAimingPistolMod",
                   "r": 5
@@ -2095,7 +2096,8 @@
                 "arcs": [
                   "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritOnHit"
                 ],
-                "cn": 8
+                "cn": 8,
+                "forceSlots": {}
               }
             },
             {
@@ -2159,7 +2161,7 @@
           "cat": "Secondary",
           "po": {
             "pols": [
-              "madurai",
+              "naramon",
               "madurai",
               "madurai",
               "naramon",
@@ -2175,6 +2177,7 @@
               ""
             ],
             "apol": "",
+            "a2pol": "",
             "expol": "madurai",
             "stpol": ""
           }
