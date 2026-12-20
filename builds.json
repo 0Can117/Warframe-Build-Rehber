@@ -1,6 +1,209 @@
 {
   "builds": [
     {
+      "id": "bmxvz9ats",
+      "name": "Mesa",
+      "cname": "",
+      "cat": "Warframe",
+      "item": "/Lotus/Powersuits/Cowgirl/Cowgirl",
+      "note": "-Bu buildi her alanda kullanabilirsiniz\n\nÖneri Pet: [[Huras Kubrow]]\n",
+      "imgs": [],
+      "riv": [],
+      "pols": [
+        "naramon",
+        "naramon",
+        "vazarin",
+        "madurai",
+        "madurai",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "apol": "naramon",
+      "a2pol": "",
+      "expol": "",
+      "stpol": "",
+      "shards": [
+        "Topaz|2|t",
+        "Topaz|2|t",
+        "Topaz|2|t",
+        "Topaz|2|t",
+        "Topaz|2|t"
+      ],
+      "cn": 8,
+      "exs": {
+        "/Lotus/Powersuits/Cowgirl/SlingerPistols": {
+          "cfgs": [
+            {
+              "n": "Corrosive/Heat",
+              "d": {
+                "slots": [
+                  {
+                    "u": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod",
+                    "r": 3
+                  },
+                  {
+                    "u": "/Lotus/Upgrades/Mods/Pistol/DualStat/CriticalDamagePunchThroughMod",
+                    "r": 5
+                  },
+                  {
+                    "u": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorruptedCritChanceFireRatePistol",
+                    "r": 5
+                  },
+                  {
+                    "u": "/Lotus/Upgrades/Mods/Pistol/Expert/PrimedWeaponCritDamageMod",
+                    "r": 10
+                  },
+                  {
+                    "u": "/Lotus/Upgrades/Mods/Pistol/WeaponStatusChanceSPMod",
+                    "r": 10
+                  },
+                  {
+                    "u": "/Lotus/Upgrades/Mods/Pistol/WeaponFireIterationsSPMod",
+                    "r": 10
+                  },
+                  {
+                    "u": "/Lotus/Upgrades/Mods/Pistol/DualStat/GrinderMod",
+                    "r": 5
+                  },
+                  {
+                    "u": "/Lotus/Upgrades/Mods/Pistol/DualStat/FireEventPistolMod",
+                    "r": 3
+                  },
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "reactor": true,
+                "aura": null,
+                "au2": null,
+                "ex": {
+                  "u": "/Lotus/Upgrades/Mods/Pistol/WeaponNoiseReductionMod",
+                  "r": 3
+                },
+                "st": null,
+                "arcs": [
+                  "/Lotus/Upgrades/CosmeticEnhancers/Utility/ExtraProcOnProc"
+                ],
+                "cn": 8,
+                "forceSlots": {}
+              }
+            }
+          ],
+          "ci": 0,
+          "cat": "Secondary",
+          "po": {
+            "pols": [
+              "madurai",
+              "naramon",
+              "naramon",
+              "madurai",
+              "vazarin",
+              "madurai",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "apol": "",
+            "a2pol": "",
+            "expol": "",
+            "stpol": ""
+          }
+        }
+      },
+      "cfgs": [
+        {
+          "n": "Ölümsüz/Hasar",
+          "d": {
+            "aura": {
+              "u": "/Lotus/Upgrades/Mods/Aura/EnemyArmorReductionAuraMod",
+              "r": 5
+            },
+            "au2": null,
+            "ex": {
+              "u": "/Lotus/Powersuits/Cowgirl/GunFuPvPAugmentCard",
+              "r": 3
+            },
+            "st": null,
+            "slots": [
+              {
+                "u": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarPowerMaxModExpert",
+                "r": 10
+              },
+              {
+                "u": "/Lotus/Upgrades/Mods/Warframe/DualStat/CorruptedEfficiencyDurationWarframe",
+                "r": 5
+              },
+              {
+                "u": "/Lotus/Upgrades/Mods/Warframe/DualStat/CorruptedDurationRangeWarframe",
+                "r": 10
+              },
+              {
+                "u": "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarAbilityDurationModExpert",
+                "r": 10
+              },
+              {
+                "u": "/Lotus/Upgrades/Mods/Warframe/DualStat/CorruptedPowerEfficiencyWarframe",
+                "r": 10
+              },
+              {
+                "u": "/Lotus/Upgrades/Mods/Warframe/DualStat/FixedShieldAndShieldGatingDuration",
+                "r": 3
+              },
+              {
+                "u": "/Lotus/Upgrades/Mods/Sets/Vigilante/WarframeVigilanteVigorMod",
+                "r": 5
+              },
+              {
+                "u": "/Lotus/Upgrades/Mods/Warframe/AvatarShieldRechargeRateMod",
+                "r": 5
+              },
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "arcs": [
+              "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+              "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityHeatProcsGiveCritChance"
+            ],
+            "elem": "",
+            "bonus": 25,
+            "reactor": true,
+            "helm": {
+              "0": "/Lotus/Powersuits/Devourer/Abilities/DevourerConsumeAbility"
+            },
+            "evo": [
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "parts": {},
+            "cn": 8,
+            "forceSlots": {}
+          }
+        }
+      ]
+    },
+    {
       "id": "bmwj91lco",
       "name": "Qorvex",
       "cname": "",
@@ -1367,16 +1570,16 @@
                     "r": 10
                   },
                   {
-                    "u": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowMagneticEventMeleeMod",
-                    "r": 3
+                    "u": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod",
+                    "r": 5
                   },
                   {
                     "u": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastPrecisionConditioningMod",
                     "r": 10
                   },
                   {
-                    "u": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/BeastCullTheWeakMod",
-                    "r": 5
+                    "u": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod",
+                    "r": 3
                   },
                   null,
                   null,
@@ -1387,13 +1590,15 @@
                 ],
                 "reactor": true,
                 "aura": null,
+                "au2": null,
                 "ex": null,
                 "st": {
                   "u": "/Lotus/Types/Friendly/Pets/BeastWeapons/Stances/BeastVIPStance",
                   "r": 3
                 },
                 "arcs": [],
-                "cn": 8
+                "cn": 8,
+                "forceSlots": {}
               }
             }
           ],
@@ -1417,6 +1622,7 @@
               ""
             ],
             "apol": "",
+            "a2pol": "",
             "expol": "",
             "stpol": "penjaga"
           }
@@ -1489,7 +1695,8 @@
               ""
             ],
             "parts": {},
-            "cn": 10
+            "cn": 10,
+            "forceSlots": {}
           }
         }
       ]
