@@ -2016,10 +2016,10 @@
         "madurai",
         "madurai",
         "vazarin",
-        "omni",
-        "vazarin",
-        "naramon",
         "",
+        "vazarin",
+        "omni",
+        "omni",
         "",
         "",
         "",
@@ -2034,9 +2034,9 @@
       "shards": [
         "Crimson|0",
         "Crimson|0",
-        "Amber|0|t",
-        "Amber|0|t",
-        "Violet|3|t"
+        "Crimson|0|t",
+        "Crimson|0|t",
+        "Crimson|0|t"
       ],
       "cn": 8,
       "exs": {
@@ -2276,8 +2276,8 @@
             },
             "au2": null,
             "ex": {
-              "u": "/Lotus/Upgrades/Mods/Warframe/AvatarDamageReductionInAir",
-              "r": 3
+              "u": "/Lotus/Upgrades/Mods/Warframe/AvatarSpawnEnergyMod",
+              "r": 10
             },
             "st": null,
             "slots": [
@@ -2306,7 +2306,7 @@
                 "r": 10
               },
               {
-                "u": "/Lotus/Upgrades/Mods/Warframe/AvatarAbilityEfficiencyMod",
+                "u": "/Lotus/Upgrades/Mods/Warframe/DualStat/CorruptedEfficiencyDurationWarframe",
                 "r": 5
               },
               {
@@ -2322,7 +2322,7 @@
             ],
             "arcs": [
               "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
-              "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnPistolHeadshot"
+              "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup"
             ],
             "elem": "",
             "bonus": 25,
@@ -2351,8 +2351,8 @@
             },
             "au2": null,
             "ex": {
-              "u": "/Lotus/Upgrades/Mods/Warframe/AvatarDamageReductionInAir",
-              "r": 3
+              "u": "/Lotus/Upgrades/Mods/Warframe/AvatarSpawnEnergyMod",
+              "r": 10
             },
             "st": null,
             "slots": [
@@ -2381,8 +2381,8 @@
                 "r": 10
               },
               {
-                "u": "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarAbilityEfficiencyModBeginner",
-                "r": 3
+                "u": "/Lotus/Upgrades/Mods/Warframe/DualStat/CorruptedEfficiencyDurationWarframe",
+                "r": 5
               },
               {
                 "u": "/Lotus/Upgrades/Mods/Sets/Umbra/WarframeUmbraModC",
@@ -2397,7 +2397,7 @@
             ],
             "arcs": [
               "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
-              "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnPistolHeadshot"
+              "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup"
             ],
             "elem": "",
             "bonus": 25,
@@ -2426,8 +2426,8 @@
             },
             "au2": null,
             "ex": {
-              "u": "/Lotus/Upgrades/Mods/Warframe/AvatarDamageReductionInAir",
-              "r": 3
+              "u": "/Lotus/Upgrades/Mods/Warframe/AvatarSpawnEnergyMod",
+              "r": 10
             },
             "st": null,
             "slots": [
@@ -2501,8 +2501,8 @@
             },
             "au2": null,
             "ex": {
-              "u": "/Lotus/Upgrades/Mods/Warframe/AvatarDamageReductionInAir",
-              "r": 3
+              "u": "/Lotus/Upgrades/Mods/Warframe/AvatarSpawnEnergyMod",
+              "r": 10
             },
             "st": null,
             "slots": [
